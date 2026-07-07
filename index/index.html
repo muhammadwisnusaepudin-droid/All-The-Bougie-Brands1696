@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>All The Bougie Brands</title>
+	<style>
+		:root{--bg:#0f1724;--card:#0b1220;--accent:#6EE7B7;--muted:#94A3B8}
+		*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071127 0%, #071A2B 100%);color:#E6EEF8}
+		header{display:flex;align-items:center;justify-content:space-between;padding:20px 36px}
+		.brand{display:flex;gap:12px;align-items:center}
+		.logo{display:none}
+		.search{flex:1;margin:0 24px;display:flex}
+		.search input{flex:1;padding:12px 16px;border-radius:10px;border:0;background:#0b1624;color:#dff3ea;outline:2px solid rgba(110,231,183,0.06)}
+		.search button{margin-left:10px;padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#04283A;font-weight:600}
+		.cart{display:flex;gap:12px;align-items:center}
+		main{padding:24px 36px}
+		.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+		.hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:16px}
+		h1{margin:0 0 12px 0;font-size:28px;animation:titleGlow 2s ease-in-out infinite}
+		p.lead{color:var(--muted);margin:0 0 18px}
+		.filters{display:flex;gap:10px;flex-wrap:wrap}
+		.filters button{background:#0b1624;border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted)}
+		.products{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+		.product{background:var(--card);padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+		.thumb{height:200px;border-radius:10px;background:linear-gradient(135deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;overflow:hidden}
+		.thumb img{width:100%;height:100%;object-fit:cover}
+		.name{font-weight:700}
+		.price{color:var(--accent);font-weight:800}
+		.meta{display:flex;justify-content:space-between;align-items:center}
+		.btn{background:linear-gradient(90deg,#10B981,#06B6D4);border:0;color:#022;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+		footer{padding:28px 36px;color:var(--muted);font-size:13px;display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+		.footer-contact{display:flex;align-items:center;gap:8px}
+		.footer-contact a{color:var(--accent);text-decoration:none;font-weight:600;transition:all 0.2s}
+		.footer-contact a:hover{transform:scale(1.05)}
+		.social-links{display:flex;gap:16px}
+		.social-icon{width:36px;height:36px;border-radius:50%;background:rgba(110,231,183,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--accent);font-size:18px;transition:all 0.2s;border:1px solid rgba(110,231,183,0.3)}
+		.social-icon:hover{background:rgba(110,231,183,0.3);transform:translateY(-2px)}
+		/* Modal */
+		.modal{display:none;position:fixed;z-index:10000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;animation:fadeIn 0.3s}
+		.modal.show{display:flex}
+		.modal-content{background:var(--card);border-radius:16px;padding:32px;max-width:420px;width:90%;border:1px solid rgba(110,231,183,0.15);box-shadow:0 8px 32px rgba(0,0,0,0.3);animation:slideUp 0.4s}
+		.modal-icon{font-size:48px;margin-bottom:16px}
+		.modal-title{font-size:22px;font-weight:800;margin:0 0 12px 0}
+		.modal-text{color:var(--muted);margin:0 0 24px 0;line-height:1.5}
+		.modal-buttons{display:flex;gap:12px}
+		.modal-btn{flex:1;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer;transition:all 0.2s}
+		.modal-btn.primary{background:linear-gradient(90deg,#10B981,#06B6D4);color:#022}
+		.modal-btn.secondary{background:#0b1624;border:1px solid rgba(255,255,255,0.1);color:#fff}
+		.modal-btn:hover{transform:translateY(-2px)}
+		@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+		@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+		@keyframes glow{0%{text-shadow:0 0 5px rgba(110,231,183,0.5), 0 0 10px rgba(110,231,183,0.3)}50%{text-shadow:0 0 10px rgba(110,231,183,0.8), 0 0 20px rgba(110,231,183,0.6), 0 0 30px rgba(110,231,183,0.4)}100%{text-shadow:0 0 5px rgba(110,231,183,0.5), 0 0 10px rgba(110,231,183,0.3)}}
+		@keyframes titleGlow{0%{color:#E6EEF8;text-shadow:0 0 5px rgba(110,231,183,0.3)}50%{color:#6EE7B7;text-shadow:0 0 20px rgba(110,231,183,0.8), 0 0 40px rgba(110,231,183,0.6)}100%{color:#E6EEF8;text-shadow:0 0 5px rgba(110,231,183,0.3)}}
+		.brand-name{animation:glow 2s ease-in-out infinite}
+		/* responsive */
+		@media (max-width:880px){.hero{grid-template-columns:1fr}.search{display:none}.brand .name{display:none}}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="brand">
+			<div class="name">
+				<div style="font-weight:800;font-size:20px" class="brand-name">All The Bougie Brands</div>
+				<div style="font-size:12px;color:var(--muted)">Modern & Minimal</div>
+			</div>
+		</div>
+		<div class="search">
+			<input id="q" placeholder="" />
+			<button id="searchBtn">Cari</button>
+		</div>
+		<div class="cart">
+			<div style="color:var(--muted)">Rp <span id="total">0</span></div>
+			<button class="btn" id="viewCart">Keranjang (0)</button>
+		</div>
+	</header>
+	<main>
+		<section class="hero">
+			<div class="hero-card">
+				<h1>Koleksi Terbaru</h1>
+				<p class="lead">Temukan produk pilihan dengan desain modern dan kualitas terbaik. Promo mingguan untuk pembelian pertama.</p>
+				<div class="filters">
+					<button data-cat="all">Semua</button>
+					<button data-cat="sepatu">Sepatu</button>
+					<button data-cat="topi">Topi</button>
+					<button data-cat="jaket">Jaket</button>
+				</div>
+			</div>
+			<div class="hero-card" style="text-align:center">
+				<div style="font-size:14px;color:var(--muted)">Flash Sale</div>
+				<div style="font-size:20px;font-weight:800;margin:12px 0">Diskon 30% Semua Produk Pilihan</div>
+				<div style="height:160px;border-radius:12px;background:linear-gradient(135deg,#FDE68A,#FB923C);display:flex;align-items:center;justify-content:center;font-weight:800;color:#1f2937">Hemat Sekarang</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="products" id="products"></div>
+		</section>
+	</main>
+	<footer>
+		<div class="footer-contact">
+			<span>📞</span>
+			<a href="tel:+6283148038815">+62 831-4803-8815</a>
+		</div>
+		<div class="social-links">
+			<a href="https://wa.me/6283148038815" class="social-icon wa-icon" title="WhatsApp">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+					<g>
+						<path d="M17.5 0H6.5C2.9 0 0 2.9 0 6.5v11C0 21.1 2.9 24 6.5 24h11c3.6 0 6.5-2.9 6.5-6.5v-11C24 2.9 21.1 0 17.5 0z" fill="#25D366"/>
+						<path d="M12 2c-5.5 0-10 4.5-10 10 0 1.8.5 3.5 1.4 5l-1.4 5.1 5.2-1.4c1.5.9 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10s-4.5-10-10-10zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.9-3.2-.2-.3C3.5 14.3 3 13.2 3 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z" fill="#fff"/>
+						<path d="M8.5 11.4c.2 0 .3 0 .4-.1l1.8 2.2c.1.2.1.4 0 .5l-.8 1.1c-.1.2-.3.2-.5.1l-1.8-2.2c-.1-.2-.1-.4 0-.5l.8-1.1c.1-.1.2-.1.3-.1h.8zm3.5.8c.2 0 .3 0 .4-.1l1.8 2.2c.1.2.1.4 0 .5l-.8 1.1c-.1.2-.3.2-.5.1l-1.8-2.2c-.1-.2-.1-.4 0-.5l.8-1.1c.1-.1.2-.1.3-.1h.8zm3.5.8c.2 0 .3 0 .4-.1l1.8 2.2c.1.2.1.4 0 .5l-.8 1.1c-.1.2-.3.2-.5.1l-1.8-2.2c-.1-.2-.1-.4 0-.5l.8-1.1c.1-.1.2-.1.3-.1h.8z" fill="#25D366"/>
+					</g>
+				</svg>
+			</a>
+			<a href="https://www.instagram.com/all_the_bougie_brands?igsh=aXAyNXh4MjdhdHNs" class="social-icon" title="Instagram">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+					<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+				</svg>
+			</a>
+		</div>
+	</footer>
+
+	<!-- Modal Popup -->
+	<div id="modal" class="modal">
+		<div class="modal-content">
+			<div id="modalIcon" class="modal-icon">✓</div>
+			<h3 id="modalTitle" class="modal-title">Berhasil</h3>
+			<p id="modalText" class="modal-text">Produk telah ditambahkan ke keranjang.</p>
+			<div class="modal-buttons">
+				<button class="modal-btn primary" onclick="closeModal()">Lanjut Belanja</button>
+				<button class="modal-btn secondary" onclick="goToCart()">Lihat Keranjang</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Modal Functions
+		function showModal(icon, title, text, showCartBtn = true){
+			document.getElementById('modalIcon').textContent = icon;
+			document.getElementById('modalTitle').textContent = title;
+			document.getElementById('modalText').textContent = text;
+			document.getElementById('modal').classList.add('show');
+			document.querySelector('.modal-btn.secondary').style.display = showCartBtn ? 'block' : 'none';
+		}
+
+		function closeModal(){
+			document.getElementById('modal').classList.remove('show');
+		}
+
+		function goToCart(){
+			closeModal();
+			window.location.href = 'cart.html';
+		}
+
+		// Close modal when clicking outside
+		document.getElementById('modal').addEventListener('click', (e) => {
+			if (e.target.id === 'modal') closeModal();
+		});
+
+		const items = [
+			{id:1,name:'Nike Air Max',cat:'sepatu',price:1299000,desc:'Sepatu klasik dengan teknologi Air Cushion',img:'Nike Air Max.avif'},
+			{id:2,name:'Topi MLB New York Yankees',cat:'topi',price:695000,desc:'Backpack tahan lama dari Swedia',img:'Topi MLB New York Yankees.jpg'},
+			{id:3,name:'Topi MLB Chicago Cubs',cat:'topi',price:450000,desc:'Jaket bomber dengan desain modern',img:'Topi MLB Chicago Cubs.webp'},
+			{id:4,name:'Nike Air Force 1',cat:'sepatu',price:799000,desc:'Sneaker iconic dengan jahitan kuat',img:'Nike Air Force 1.avif'},
+			{id:5,name:'Topi MLB Boston Red Sox',cat:'topi',price:325000,desc:'Daypack untuk petualangan sehari-hari',img:'Topi MLB Boston Red Sox.webp'},
+			{id:6,name:'Nike Running Shoes',cat:'sepatu',price:1899000,desc:'Teknologi boost untuk kenyamanan maksimal',img:'Nike Running Shoes.avif'},
+			{id:7,name:'Topi MLB Los Angeles Dodgers',cat:'topi',price:2150000,desc:'Tas kulit asli dengan desain elegan',img:'Topi MLB Los Angeles Dodgers.jpg'},
+			{id:8,name:'Nike Dunk Low',cat:'sepatu',price:1750000,desc:'Jaket kulit asli premium untuk pria',img:'Nike Dunk Low.webp'},
+			{id:9,name:'Jaket Adidas Boy',cat:'jaket',price:550000,desc:'Jaket Adidas untuk anak dengan desain sporty',img:'jaket adiddas boy.webp'},
+			{id:10,name:'Jaket Adidas',cat:'jaket',price:650000,desc:'Jaket sporty berkualitas dengan desain modern',img:'jaket adiddas.jpg'}
+		];
+
+		const cartKey = 'estore_cart';
+		let cart = loadCart();
+
+		const productsEl = document.getElementById('products');
+		const totalEl = document.getElementById('total');
+		const viewCartBtn = document.getElementById('viewCart');
+
+		function formatPrice(v){return v.toLocaleString('id-ID')}
+
+		function loadCart(){
+			try { 
+				const data = JSON.parse(localStorage.getItem(cartKey)) || {};
+				console.log('[LOAD] From localStorage:', data);
+				return data;
+			} catch(e) { 
+				console.warn('[LOAD] localStorage failed:', e);
+				return {};
+			}
+		}
+
+		function saveCart(){
+			try {
+				localStorage.setItem(cartKey, JSON.stringify(cart));
+				console.log('[SAVE] To localStorage:', cart);
+			} catch(e) {
+				console.error('[SAVE] localStorage failed:', e);
+				alert('Perhatian: Data keranjang tidak dapat disimpan!\n\nCoba buka file ini di server (bukan file://)\nAtau gunakan Live Server extension di VS Code.');
+			}
+		}
+
+		function render(list){
+			productsEl.innerHTML = '';
+			list.forEach(p=>{
+				const el = document.createElement('div');el.className='product';
+				el.innerHTML = `<div class="thumb"><img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Crect fill=%22%23333%22 width=%22160%22 height=%22160%22/%3E%3C/svg%3E'"/></div><div class="name">${p.name}</div><div class="meta"><div style="color:var(--muted);font-size:13px">${p.desc}</div><div class="price">Rp ${formatPrice(p.price)}</div></div><div style="display:flex;gap:8px"><button class="btn add" data-id="${p.id}">Tambah</button><button class="btn view" data-id="${p.id}" style="flex:1;background:#0b1624;border:1px solid rgba(255,255,255,0.03);color:var(--muted);">Lihat</button></div>`;
+				productsEl.appendChild(el);
+			});
+
+			document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',e=>{
+				const id = +e.target.dataset.id;
+				addToCart(id);
+			const product = items.find(item => item.id === id);
+			showModal('🛒', 'Ditambahkan!', `${product.name} telah ditambahkan ke keranjang.`, true);
+		}));
+
+		document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',e=>{
+			const id = +e.target.dataset.id;
+			const product = items.find(item => item.id === id);
+			showModal('ℹ️', product.name, `${product.desc}\n\nHarga: Rp ${formatPrice(product.price)}`, false);
+			}));
+		}
+
+		function addToCart(id){
+			cart[id] = (cart[id]||0)+1; 
+			saveCart();
+			updateCartUI();
+		}
+
+		function updateCartUI(){
+			const count = Object.values(cart).reduce((a,b)=>a+b,0);
+			const total = Object.entries(cart).reduce((s,[id,q])=>s + (items.find(i=>i.id==id).price*q),0);
+			viewCartBtn.textContent = `Keranjang (${count})`;
+			totalEl.textContent = formatPrice(total);
+		}
+
+		// filters & search
+		document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',e=>{
+			const cat = e.target.dataset.cat; if(cat==='all') render(items); else render(items.filter(i=>i.cat===cat));
+		}));
+		document.getElementById('searchBtn').addEventListener('click',()=>{
+			const q = document.getElementById('q').value.toLowerCase().trim(); render(items.filter(i=>i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)));
+		});
+
+		viewCartBtn.addEventListener('click', ()=>{
+			console.log('Current cart before redirect:', cart);
+			window.location.href = 'cart.html';
+		});
+
+		// initial
+		render(items);
+		updateCartUI();
+	</script>
+</body>
+</html>
